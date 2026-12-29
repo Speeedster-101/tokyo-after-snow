@@ -41,7 +41,7 @@ const keys={};function pause(p){paused=p;$('#menu').hidden=!p;$('#touch-controls
 $('#go').onclick=()=>{$('#go').blur();pause(false);};$('#pause').onclick=()=>pause(!paused);
 addEventListener('keydown',e=>{if(e.code==='Escape'){pause(!paused);return;}if(paused)return;if(['KeyW','KeyA','KeyS','KeyD','Space','KeyC','KeyR','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();keys[e.code]=true;if(e.repeat)return;if(e.code==='KeyC'){camMode=(camMode+1)%3;sel.camera.value=['chase','cockpit','hood'][camMode];}if(e.code==='KeyR')state=newState(state.x,state.z,state.yaw);});
 addEventListener('keyup',e=>keys[e.code]=false);addEventListener('blur',()=>{for(const k in keys)keys[k]=false;});
-const touchMap={'steer-left':'KeyA','steer-right':'KeyD','accelerate':'KeyW','brake':'KeyS','handbrake':'Space'};
+const touchMap={'steer-left':'KeyD','steer-right':'KeyA','accelerate':'KeyW','brake':'KeyS','handbrake':'Space'};
 for(const[id,code]of Object.entries(touchMap)){const button=$('#'+id);const release=e=>{if(e)e.preventDefault();keys[code]=false;button.classList.remove('pressed');};button.addEventListener('pointerdown',e=>{e.preventDefault();if(paused)return;button.setPointerCapture?.(e.pointerId);keys[code]=true;button.classList.add('pressed');});button.addEventListener('pointerup',release);button.addEventListener('pointercancel',release);button.addEventListener('lostpointercapture',release);}
 apply();const clock=new T.Clock(),want=new T.Vector3();let acc=0,roll=0,pitch=0,tick=0;
 ren.setAnimationLoop(()=>{
