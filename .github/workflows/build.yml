@@ -15,19 +15,27 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - name: Install dependencies
-        run: npm install --no-audit --no-fund
-      - name: Build game
-        run: npm run build
+      - name: Verify game files
+        run: |
+          test -f index.html
+          test -f style.css
+          test -f js/main.js
+          test -f js/physics.js
+          test -f js/world.js
+          test -f js/cars.js
+      - name: Prepare static site
+        run: |
+          mkdir -p _site/js
+          cp index.html style.css _site/
+          cp js/*.js _site/js/
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
@@ -35,15 +43,7 @@ jobs:
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
-
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
+          path: ./_site
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
