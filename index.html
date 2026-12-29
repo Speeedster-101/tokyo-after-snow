@@ -1,60 +1,15 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#090e17" />
-  <link rel="stylesheet" href="./style.css" />
-  <title>TOKYO AFTER SNOW</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d1526">
+<title>TOKYO AFTER SNOW</title>
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
 <body>
-  <div id="game"></div>
-  <div id="loading" class="overlay">
-    <div class="loader-mark">TAS<span>///</span></div>
-    <div class="load-line"><i></i></div>
-    <p>INITIALISING WINTER CITY</p>
-  </div>
-
-  <section id="menu" class="overlay menu hidden">
-    <div class="menu-top"><div class="brand">TOKYO AFTER <b>SNOW</b></div><div class="edition">DRIVING SIMULATOR <span>·</span> 01 / WINTER BUILD</div></div>
-    <div class="menu-content">
-      <div class="eyebrow">KANTO REGION · 35°39' N 139°42' E</div>
-      <h1>THE CITY<br><em>AFTER DARK.</em></h1>
-      <p class="intro">A quiet winter night. Empty streets. Two machines built for the long way home.</p>
-      <div class="selection-grid">
-        <button class="car-choice active" data-car="e36"><span class="choice-no">01 / COUPE</span><strong>BMW E36 M3</strong><small>3.0L · INLINE SIX · RWD</small></button>
-        <button class="car-choice" data-car="z"><span class="choice-no">02 / SPORT</span><strong>NISSAN 350Z</strong><small>3.5L · V6 · RWD</small></button>
-      </div>
-      <div class="menu-options">
-        <label>DRIVE MODE<select id="mode"><option value="winter">WINTER DRIVE</option><option value="free">FREE ROAM</option><option value="night">NIGHT DRIVE</option><option value="test">TEST DRIVE</option></select></label>
-        <label>WEATHER<select id="weather"><option value="snow">SNOW</option><option value="heavy-snow">HEAVY SNOW</option><option value="rain">RAIN</option><option value="heavy-rain">HEAVY RAIN</option><option value="fog">FOG</option><option value="clear">CLEAR</option></select></label>
-        <label>TIME<select id="timeofday"><option value="night">NIGHT</option><option value="morning">MORNING</option><option value="afternoon">AFTERNOON</option><option value="sunset">SUNSET</option></select></label>
-        <label>GRAPHICS<select id="quality"><option value="low">LOW</option><option value="medium" selected>MEDIUM</option><option value="high">HIGH</option></select></label>
-      </div>
-      <button id="start" class="start-btn">START DRIVING <span>↗</span></button>
-      <div class="menu-foot"><span>WASD TO DRIVE</span><span>BUILT FOR THE LONG WAY</span></div>
-    </div>
-    <div class="menu-side-note">SHIBUYA DISTRICT<br>SNOWFALL WARNING IN EFFECT</div>
-  </section>
-
-  <section id="pause" class="overlay pause hidden">
-    <div class="pause-panel"><div class="eyebrow">SESSION PAUSED</div><h2>TAKE A<br><em>BREATHER.</em></h2>
-      <button id="resume" class="start-btn">RESUME DRIVE <span>↗</span></button>
-      <button id="back-menu" class="secondary-btn">RETURN TO GARAGE</button>
-      <p>ESC TO RESUME</p>
-    </div>
-  </section>
-
-  <div id="hud" class="hud hidden">
-    <div class="hud-top"><div class="hud-brand">TAS<span>///</span></div><div class="hud-location"><b>SHIBUYA</b><small>TOKYO, JAPAN · WINTER</small></div><div class="hud-status"><span id="weather-label">SNOW</span><i></i><span id="clock-label">23:40</span></div><button id="pause-btn" title="Pause">Ⅱ</button></div>
-    <div class="hud-bottom">
-      <div class="vehicle-label"><b id="hud-car">BMW E36 M3</b><span id="hud-mode">WINTER DRIVE</span></div>
-      <div class="telemetry"><div class="gear"><small>GEAR</small><b id="gear">1</b></div><div class="speed"><strong id="speed">000</strong><small>KM/H</small></div><div class="rpm"><div class="rpm-head"><span>ENGINE RPM</span><b id="rpm">850</b></div><div class="rpm-bar"><i id="rpm-fill"></i></div></div></div>
-    </div>
-    <div class="hud-hints">W / S <span>THROTTLE / BRAKE</span> &nbsp; A / D <span>STEER</span> &nbsp; SPACE <span>HANDBRAKE</span> &nbsp; C <span>CAMERA</span> &nbsp; R <span>RESET</span></div>
-    <div id="toast" class="toast"></div>
-  </div>
-  <div id="error" class="error hidden"></div>
-  <script type="module" src="/src/main.js"></script>
-</body>
-</html>
+<div id="hud" hidden><div class="hud-top"><b>TAS<span>///</span></b><small>SHIBUYA · TOKYO, JAPAN</small><button id="pause" aria-label="Pause">Ⅱ</button></div><div class="telemetry"><div id="speed">000</div><div class="unit">KM/H <span>GEAR <b id="gear">N</b></span><div id="rpm"><i></i></div><small id="info"></small></div></div><div class="controls-hint">W / S THROTTLE & BRAKE　 A / D STEER　 SPACE HANDBRAKE　 C CAMERA　 R RESET　 ESC PAUSE</div></div>
+<div id="menu"><div class="topline"><b>TAS<span>///</span></b><small>WINTER DRIVING SIMULATOR · 01</small></div><div class="menu-inner"><p class="eyebrow">KANTO REGION · 35°39′ N 139°42′ E</p><h1>TOKYO<br><i>AFTER SNOW.</i></h1><p class="intro">A quiet winter night. Empty streets. Two machines built for the long way home.</p><div id="opts"></div><button id="go">START DRIVING <b>↗</b></button><p class="footnote">WASD TO DRIVE · BUILT FOR THE LONG WAY</p></div><div class="side-note">SHIBUYA DISTRICT<br>SNOWFALL WARNING IN EFFECT</div></div>
+<script type="module" src="./js/main.js"></script>
+</body></html>
