@@ -102,6 +102,14 @@ async function initPhysics(){
  await RAPIER.init();world=new RAPIER.World({x:0,y:-9.81,z:0});
  const floor=world.createRigidBody(RAPIER.RigidBodyDesc.fixed());
  world.createCollider(RAPIER.ColliderDesc.cuboid(250,.15,250).setTranslation(0,-.2,0),floor);
+ // Solid building footprints keep the player on the streets instead of driving through blocks.
+ for(let x=-4;x<=4;x++)for(let z=-4;z<=4;z++){
+  if(Math.abs(x)<1&&Math.abs(z)<1)continue;
+  const bx=x*48+(x%2?5:-5),bz=z*48+(z%2?5:-5);
+  const w=15+Math.abs((x*7+z*3)%8),d=15+Math.abs((z*5+x*2)%8),h=12+Math.abs((x*17+z*13)%54);
+  const wall=world.createRigidBody(RAPIER.RigidBodyDesc.fixed().setTranslation(bx,h/2,bz));
+  world.createCollider(RAPIER.ColliderDesc.cuboid(w/2,h/2,d/2),wall);
+ }
 }
 function spawn(kind){
  if(body){world.removeRigidBody(body);scene.remove(root)}
