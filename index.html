@@ -9,7 +9,11 @@
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
 <body>
-<div id="hud" hidden><div class="hud-top"><b>TAS<span>///</span></b><small>SHIBUYA · TOKYO, JAPAN</small><button id="pause" aria-label="Pause">Ⅱ</button></div><div class="telemetry"><div id="speed">000</div><div class="unit">KM/H <span>GEAR <b id="gear">N</b></span><div id="rpm"><i></i></div><small id="info"></small></div></div><div class="controls-hint">W / S THROTTLE & BRAKE　 A / D STEER　 SPACE HANDBRAKE　 C CAMERA　 R RESET　 ESC PAUSE</div></div>
-<div id="menu"><div class="topline"><b>TAS<span>///</span></b><small>WINTER DRIVING SIMULATOR · 01</small></div><div class="menu-inner"><p class="eyebrow">KANTO REGION · 35°39′ N 139°42′ E</p><h1>TOKYO<br><i>AFTER SNOW.</i></h1><p class="intro">A quiet winter night. Empty streets. Two machines built for the long way home.</p><div id="opts"></div><button id="go">START DRIVING <b>↗</b></button><p class="footnote">WASD TO DRIVE · BUILT FOR THE LONG WAY</p></div><div class="side-note">SHIBUYA DISTRICT<br>SNOWFALL WARNING IN EFFECT</div></div>
+<div id="hud" hidden><div class="hud-top"><b>TAS<span>///</span></b><small>SHIBUYA · TOKYO, JAPAN</small><button id="pause" aria-label="Pause">Ⅱ</button></div><div class="telemetry"><div id="speed">000</div><div class="unit">KM/H <span>GEAR <b id="gear">N</b></span><div id="rpm"><i></i></div><small id="info"></small></div></div><div class="controls-hint">WASD / ARROWS DRIVE　 SPACE HANDBRAKE　 C CAMERA　 R RESET　 ESC PAUSE</div></div>
+<div id="touch-controls" hidden aria-label="Touch driving controls">
+  <div class="touch-cluster steering"><button id="steer-left" aria-label="Steer left">◀</button><button id="steer-right" aria-label="Steer right">▶</button></div>
+  <div class="touch-cluster pedals"><button id="brake" aria-label="Brake and reverse">BRAKE<br><small>REVERSE</small></button><button id="accelerate" aria-label="Accelerate">THROTTLE</button><button id="handbrake" aria-label="Handbrake">HANDBRAKE</button></div>
+</div>
+<div id="menu"><div class="topline"><b>TAS<span>///</span></b><small>WINTER DRIVING SIMULATOR · 01</small></div><div class="menu-inner"><p class="eyebrow">KANTO REGION · 35°39′ N 139°42′ E</p><h1>TOKYO<br><i>AFTER SNOW.</i></h1><p class="intro">A quiet winter night. Empty streets. Two machines built for the long way home.</p><div id="opts"></div><button id="go">START DRIVING <b>↗</b></button><p class="footnote">WASD + ARROWS TO DRIVE · BUILT FOR THE LONG WAY</p></div><div class="side-note">SHIBUYA DISTRICT<br>SNOWFALL WARNING IN EFFECT</div></div>
 <script type="module" src="./js/main.js"></script>
 </body></html>
